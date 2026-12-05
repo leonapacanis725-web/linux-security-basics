@@ -1,11 +1,14 @@
 # Linux Security Basics
 
+## Objective
+
+Document the purpose, environment, commands or evidence, findings, and defensive lessons from this project.
+
 ## 1. Objective
 
 Review a Linux learning environment to understand how file permissions, account privileges, running processes, and listening network sockets affect system security. The investigation focuses on collecting command-line evidence, validating results, and identifying practical least-privilege considerations.
 
-## 2. Environment & Tools
-
+## Environment
 - **Environment:** Linux terminal / Bash
 - **Tools:** `stat`, `chmod`, `id`, `groups`, `ps`, `ss`, `grep`, and `sudo`
 - **Version control:** Git and GitHub
@@ -13,8 +16,7 @@ Review a Linux learning environment to understand how file permissions, account 
 
 This was performed in my own Linux learning environment, not on a production system.
 
-## 3. Methodology & Commands
-
+## Commands & Evidence
 **Inspect and modify a test file's permissions:**
 
 ```bash
@@ -55,16 +57,14 @@ sudo ss -tulpn
 
 The first command lists listening TCP/UDP sockets. The second adds process details so a listening socket can be correlated with the process using it.
 
-## 4. Key Findings
-
+## Findings
 - **File permissions:** `README.md` originally had mode `0644`; it was changed to `0600` for the test and restored to `0644`.
 - **Account privileges:** The inspected account had UID 1000 and GID 1000 and belonged to the `sudo` group, indicating it could request permitted elevated operations.
 - **Process ownership:** Root-owned processes observed included `systemd`, `systemd-journald`, `systemd-udevd`, `systemd-logind`, `dhclient`, and `agetty`.
 - **Search validation:** `ps aux | grep root` produced unrelated text matches such as `rootless`; filtering by process owner provided a more accurate check.
 - **Network socket:** UDP port 68 was listening on `0.0.0.0`. Process inspection associated it with `dhclient` (PID 110), which was also observed running as root. The evidence was consistent with expected DHCP client activity in this environment.
 
-## 5. Remediation / Security Takeaway
-
+## Defensive Takeaways
 Use restrictive permissions for files containing sensitive information and verify permission changes after applying them. Review privileged group membership and root-owned processes regularly, granting administrative access only when needed. When investigating network exposure, correlate listening ports with their owning processes and validate findings rather than relying on broad text searches alone.
 
 ## Project Files
@@ -72,8 +72,7 @@ Use restrictive permissions for files containing sensitive information and verif
 - `commands.md` — permission test details and commands
 - `findings.md` — detailed observations and security takeaways
 
-## Scope & Disclaimer
-
+## Limitations
 This is a hands-on educational review of my own Linux learning environment. Findings describe the state observed during the exercise and should not be interpreted as a security assessment of a production system.
 
 ## Continue Learning with Better Hacker
@@ -81,3 +80,7 @@ This is a hands-on educational review of my own Linux learning environment. Find
 Explore the related free beginner lesson and hands-on practice:
 
 [Linux Security lesson](https://betterhacker.org/#linux-lesson) · [Defensive Security practice](https://betterhacker.org/#practice-defensive-security)
+
+## Portfolio Link
+
+[View the Leonard Apacanis Cybersecurity Portfolio](https://leonapacanis725-web.github.io/leonard-portfolio/) for the project overview and related investigation write-ups.
